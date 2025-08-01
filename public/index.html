@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold | Shop</title>
+    <link rel="stylesheet" href="./output.css">
+</head>
+
+<body class="bg-slate-800 px-3">
+    <!-- Page Title Section -->
+    <main class="container max-w-screen-xl m-auto">
+        <div class="flex items-center flex-col gap-y-2 mt-5 mb-9 ">
+            <p class="sm:text-3xl  text-xl font-bold text-yellow-500">محاسبه آنلاین قیمت طلا</p>
+            <p class="sm:text-lg  text-sm text-yellow-500">قیمت روز طلا ۱۰ مرداد ۱۴۰۴ : ٧,١٧٧,٠٠٠ تومان</p>
+            <p class="sm:text-lg  text-sm text-yellow-700">بر اساس فرمول محاسبه اتحادیه طلا</p>
+        </div>
+
+        <!-- Select Mode Buttons -->
+        <div class="flex justify-center items-center gap-x-5 mb-10">
+            <button
+                class="hover:scale-[1.1] hover:transition-all bg-amber-500 text-slate-800 rounded-lg px-5 py-3 text-xs    sm:text-lg">طلای
+                ١٨
+                عیار
+            </button>
+            <button
+                class="hover:scale-[1.1] hover:transition-all bg-amber-500 text-slate-800 rounded-lg px-5 py-3 text-xs   sm:text-lg">طلای
+                دست
+                دوم</button>
+        </div>
+
+        <!-- Detail Section - Form -->
+        <section class="grid sm:grid-cols-2 gap-y-10 sm:gap-x-5 max-w-screen-2xl mb-10">
+            <div class=" relative border border-amber-400 rounded-lg focus:border-white cursor-pointer">
+                <span class="absolute -top-3 right-4 z-50 text-amber-400 bg-slate-800 px-3">نرخ طلا</span>
+                <div class="flex justify-center items-center">
+                    <input type="text" id="daily-price" value=" 7172000"
+                        class="bg-inherit outline-0 border-0 w-11/12 py-3 text-center text-amber-400">
+                    <span class="text-sm ml-4 text-amber-400">تومان</span>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class=" relative border border-amber-400 rounded-lg focus:border-white cursor-pointer">
+                <span class="absolute -top-3 right-4 z-50 text-amber-400 bg-slate-800 px-3">اجرت ساخت </span>
+                <div class="flex justify-center items-center">
+                    <input type="text" value=" 18"
+                        class="bg-inherit outline-0 border-0 w-11/12 py-3 text-center text-amber-400">
+                    <span class="text-sm ml-4 text-amber-400">درصد</span>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class=" relative border border-amber-400 rounded-lg focus:border-white cursor-pointer">
+                <span class="absolute -top-3 right-4 z-50 text-amber-400 bg-slate-800 px-3">وزن طلا</span>
+                <div class="flex justify-center items-center">
+                    <input type="text" placeholder="0" id="gold-weight"
+                        class="bg-inherit outline-0 border-0 w-11/12 py-3 text-center text-white">
+                    <span class="text-sm ml-4 text-amber-400">گرم</span>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class=" relative border border-amber-400 rounded-lg focus:border-white cursor-pointer">
+                <span class="absolute -top-3 right-4 z-50 text-amber-400 bg-slate-800 px-3">سود فروش </span>
+                <div class="flex justify-center items-center">
+                    <input type="text" value=" 7"
+                        class="bg-inherit outline-0 border-0 w-11/12 py-3 text-center text-amber-400">
+                    <span class="text-sm ml-4 text-amber-400">درصد</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Calculate Gold Price -->
+        <section class="grid md:grid-cols-2 gap-y-5 md:gap-x-5 h-full">
+            <div class="bg-amber-300 p-2 rounded-lg mb-5">
+                <h2 class="text-center font-extrabold text-xl border-b-2 mb-2 py-5 border-slate-800">خرید طلا از بازار
+                </h2>
+                <div class="mb-2">
+                    <div>
+                        <p class="font-bold">قیمت طلای محصول :</p>
+                        <span class="text-sm text-slate-600">وزن ✕ نرخ روز طلا</span>
+                    </div>
+                    <div class="text-left ml-5">
+                        <span id="show-daily-price">0</span>
+                        <span>تومان</span>
+
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div>
+                        <p class="font-bold">اجرت ساخت:</p>
+                        <span class="text-sm text-slate-600">قیمت طلا ✕ 18 % </span>
+                    </div>
+                    <div class="text-left ml-5">
+                        <span id="show-constructionWages">0</span>
+                        <span>تومان</span>
+
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div>
+                        <p class="font-bold"> سود فروش طلا:</p>
+                        <span class="text-sm text-slate-600">(قیمت طلا + اجرت ساخت) ✕ 7 % </span>
+                    </div>
+                    <div class="text-left ml-5">
+                        <span id="sales-profit">0</span>
+                        <span>تومان</span>
+
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <div>
+                        <p class="font-bold">مالیات:</p>
+                        <span class="text-sm text-slate-600">(سود فروش طلا + اجرت ساخت) ✕ 9 %</span>
+                    </div>
+                    <div class="text-left ml-5">
+                        <span id="show-tax">0</span>
+                        <span>تومان</span>
+
+                    </div>
+                </div>
+                <div class="w-full bg-slate-800 py-3 rounded-xl text-center ">
+                    <span class="text-sm sm:text-lg sm:font-bold text-amber-400">مجموع قیمت : </span>
+                    <span class="text-amber-400 font-bold sm:text-lg " id="final-price">0</span>
+                    <span class="text-sm sm:text-lg sm:font-bold text-amber-400 mr-2">تومان</span>
+                </div>
+            </div>
+
+            <div class="bg-amber-300 p-2 rounded-lg mb-5 flex flex-col justify-between">
+                <h2 class="text-center font-extrabold text-xl border-b-2 mb-2 py-5 border-slate-800">خرید طلا از آغاسی
+                </h2>
+                <div class="mb-2">
+                    <div>
+                        <p class="font-bold">قیمت طلای محصول :</p>
+                        <span class="text-sm text-slate-600">وزن ✕ نرخ روز طلا</span>
+                    </div>
+                    <div class="text-left ml-5">
+                        <span id="agasi-price">0</span>
+                        <span>تومان</span>
+
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div>
+                        <p class="font-bold">سود فروش طلا:</p>
+                        <span class="text-sm text-slate-600">قیمت طلا ✕ 1.00 % </span>
+                    </div>
+                    <div class="text-left ml-5">
+                        <span id="agasi-benefit">0</span>
+                        <span>تومان</span>
+
+                    </div>
+                </div>
+
+
+                <div class="w-full bg-slate-800 py-3 rounded-xl text-center ">
+                    <span class="text-sm sm:text-lg sm:font-bold text-amber-400">مجموع قیمت : </span>
+                    <span class="text-amber-400 font-bold sm:text-lg " id="aghasi-final-price">0</span>
+                    <span class="text-sm sm:text-lg sm:font-bold text-amber-400 mr-2">تومان</span>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <script src="calc-Gold-Price.js"></script>
+</body>
+
+</html>
